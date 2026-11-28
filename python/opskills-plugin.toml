@@ -1,0 +1,24 @@
+# The same plugin in Python. It needs python3 on the OpSkills server, which the OpSkills
+# Docker image doesn't have; prefer a static program or shell there.
+name = "acme-inventory-py"
+title = "Acme inventory (Python example)"
+version = "0.1.0"
+type = "inventory"
+description = "Lists hosts from a file of name and address pairs."
+executable = "list-hosts.py"
+min_opskills = "0.19.0"
+license = "Apache-2.0"
+env = []
+
+[[settings]]
+key = "HOSTS"
+label = "Hosts"
+type = "text"
+required = true
+help = "name=address pairs separated by spaces, like web-1=10.0.0.5 db-1=10.0.0.6"
+
+[[settings]]
+key = "TAGS"
+label = "Tags for every host"
+type = "list"
+default = "acme"

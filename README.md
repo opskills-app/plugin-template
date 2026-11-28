@@ -1,0 +1,51 @@
+# OpSkills plugin template
+
+A starting point for your own [OpSkills](https://opskills.app) plugin. Copy this
+repository, rename the example, and replace what `list-hosts` does with a call to your
+system. Licensed Apache-2.0: use it however you like.
+
+Two versions of the same inventory plugin:
+
+- [`shell/`](shell/): POSIX shell. Runs anywhere OpSkills runs, including its Docker
+  image.
+- [`python/`](python/): Python 3. Needs `python3` on the OpSkills server, which the
+  OpSkills Docker image doesn't have.
+
+For anything bigger, a small static program (Rust, Go) avoids runtime dependencies on
+the server: see the [official plugins](https://github.com/opskills-app/plugins), like
+the EC2 one.
+
+## A plugin is
+
+- `opskills-plugin.toml`: its name, version, type (`inventory`), the executable, the
+  OpSkills version it needs, the server variables it may receive, and its settings.
+  OpSkills shows the settings as a form; secret settings are picked from the vault.
+- An executable that reads each setting from `OPSKILLS_CONFIG_<KEY>` (lists are comma
+  separated), prints `{"hosts": [...]}` and exits 0; or prints why it failed on standard
+  error and exits non-zero. It has 60 seconds and 4 MB of output, and starts with an
+  empty environment apart from `PATH`, `HOME`, `LANG`, `TMPDIR`, `OPSKILLS_WORKSPACE`,
+  `OPSKILLS_SOURCE`, its settings and the variables its manifest's `env` allows.
+
+Each host can have `name` (required, unique), `hostname`, `tags`, `attributes`, and
+`ssh` (`address`, `user`, `port`, `host_keys`; never a credential). See the
+[plugin format](https://github.com/opskills-app/plugins#how-plugins-work) and the
+[inventory guide](https://github.com/opskills-app/opskills/blob/main/docs/inventory.md)
+for the limits.
+
+## Try it
+
+```bash
+OPSKILLS_CONFIG_HOSTS='web-1=10.0.0.5 db-1=10.0.0.6' OPSKILLS_CONFIG_TAGS=acme shell/list-hosts.sh
+tests/test.sh
+```
+
+## Install it in OpSkills
+
+```bash
+./package.sh shell        # acme-inventory-0.1.0.tar.gz
+```
+
+In OpSkills, a server admin opens **Settings > Plugins > Upload** and picks the file.
+It's marked as a custom plugin, since it isn't in the signed official catalog. Or unpack
+it into a folder under the `plugins.dir` set in the server's config. Workspace Admins
+can then add an inventory source of its type.

@@ -1,0 +1,31 @@
+# The plugin manifest: OpSkills reads it when the plugin is installed, shows the settings
+# as a form, and passes each one to the plugin as OPSKILLS_CONFIG_<KEY>.
+name = "acme-inventory"
+title = "Acme inventory (shell example)"
+version = "0.1.0"
+type = "inventory"
+description = "Lists hosts from a file of name and address pairs."
+executable = "list-hosts.sh"
+min_opskills = "0.19.0"
+license = "Apache-2.0"
+# Server environment variables the plugin may receive, like ["ACME_*"]. None here.
+env = []
+
+[[settings]]
+key = "HOSTS"
+label = "Hosts"
+type = "text"
+required = true
+help = "name=address pairs separated by spaces, like web-1=10.0.0.5 db-1=10.0.0.6"
+
+[[settings]]
+key = "TAGS"
+label = "Tags for every host"
+type = "list"
+default = "acme"
+
+[[settings]]
+key = "TOKEN"
+label = "API token"
+type = "secret"
+help = "An example secret: a vault secret's value arrives as OPSKILLS_CONFIG_TOKEN."
