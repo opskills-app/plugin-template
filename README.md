@@ -49,3 +49,11 @@ In OpSkills, a server admin opens **Settings > Plugins > Upload** and picks the 
 It's marked as a custom plugin, since it isn't in the signed official catalog. Or unpack
 it into a folder under the `plugins.dir` set in the server's config. Workspace Admins
 can then add an inventory source of its type.
+
+## License and warranty
+
+This template is licensed under the [Apache License 2.0](LICENSE): use it however you
+like. Unless required by applicable law or agreed to in writing, it is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under
+the License.
