@@ -1,0 +1,44 @@
+# A plugin that provides a runbook step (OpSkills 0.32.0 or later). A plugin lists what it
+# provides in [[provides]]: steps and inventory sources, each with its own settings. The
+# type and settings at the top of an inventory-only manifest are left out then.
+name = "acme-checks"
+title = "Acme checks (step example)"
+version = "0.1.0"
+description = "A step that checks that a URL answers, for each host of a run."
+executable = "check-url.sh"
+min_opskills = "0.32.0"
+license = "Apache-2.0"
+# Server environment variables the plugin may receive, like ["HTTPS_PROXY"]. None here.
+env = []
+
+[[provides]]
+type = "step"
+# What a runbook calls it: plugin acme-checks, step check-url.
+name = "check-url"
+title = "Check that a URL answers"
+description = "Fetches a URL from the OpSkills server and fails unless it answers, and has the expected text if one is given."
+# The program is run as: check-url.sh check-url
+args = ["check-url"]
+# host (the default): the program runs once for each host of the run, with that host in
+# OPSKILLS_HOST_NAME. group: once for the hosts that go together, listed in the document
+# on its input.
+scope = "host"
+
+[[provides.settings]]
+key = "URL"
+label = "URL"
+type = "text"
+required = true
+help = "The address to fetch. It can use the runbook's values, like http://{{ host.name }}:8080/healthz."
+
+[[provides.settings]]
+key = "EXPECT"
+label = "Expected text"
+type = "text"
+help = "Text the answer must contain, like ok. Left empty, any answer will do."
+
+[[provides.settings]]
+key = "TOKEN"
+label = "Bearer token"
+type = "secret"
+help = "An example secret: one of the runbook's secrets, sent as an Authorization header."
